@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test Ferrari</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: rgb(126, 7, 7);
+            transition: 1s ease;
+        }
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* ── SEC-3 GRID ── */
+        .sec-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            row-gap: 40px;
+            background-color: #424242;
+        }
+
+        /* ── ОБЩИЙ СТИЛЬ КАРТОЧКИ ── */
+        .collections-s,
+        .museums-s,
+        .ferrari-s,
+        .magazine-s,
+        .formula-s,
+        .sportscar-s {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 0 40px 40px;
+            text-align: center;
+            gap: 6px;
+            height: 400px;
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            overflow: hidden;
+            transition: background-size 3s ease;
+        }
+
+        .collections-s:hover,
+        .museums-s:hover,
+        .ferrari-s:hover,
+        .magazine-s:hover,
+        .formula-s:hover,
+        .sportscar-s:hover {
+            background-size: 120%;
+            cursor: ne-resize;
+        }
+
+        /* текст поверх оверлея */
+        .collections-s>*,
+        .museums-s>*,
+        .ferrari-s>*,
+        .magazine-s>*,
+        .formula-s>*,
+        .sportscar-s>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── background ── */
+        .collections-s {
+            background-image: url("/img/collections-img.png");
+        }
+
+        .museums-s {
+            background-image: url("/img/museums-img.png");
+        }
+
+        .ferrari-s {
+            background-image: url("/img/ferrari-img.png");
+        }
+
+        .magazine-s {
+            background-image: url("/img/magazine-img.png");
+        }
+
+        .formula-s {
+            background-image: url("/img/scuderia-img.png");
+        }
+
+        .sportscar-s {
+            background-image: url("/img/sportscars-img.png");
+        }
+
+        /* ── SPAN LABEL ── */
+        .collections-s span,
+        .museums-s span,
+        .ferrari-s span,
+        .magazine-s span,
+        .formula-s span,
+        .sportscar-s span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* ── H2 ── */
+        .collections-s h2,
+        .museums-s h2,
+        .ferrari-s h2,
+        .magazine-s h2,
+        .formula-s h2,
+        .sportscar-s h2 {
+            color: #fff;
+            font-size: 64px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transform: scaleY(0.85);
+            transform-origin: bottom left;
+            line-height: 1;
+        }
+
+        /* ── DISCOVER ── */
+        .a-svg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .a-svg a {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .a-svg svg .st0 {
+            stroke: #ffffff;
+        }
+
+        /* sec-4 */
+        .sec-4 {
+            background-color: #2e2e2e;
+        }
+
+        .center-content {
+            font-size: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 60px 0;
+        }
+
+        button {
+            background: linear-gradient(rgb(113, 0, 0), rgb(242, 88, 88));
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 200px;
+            height: 70px;
+        }
+
+        button:hover {
+            background: linear-gradient(rgb(242, 88, 88), rgb(113, 0, 0));
+        }
+
+        footer {
+            background-color: #1d1d1d;
+        }
+
+        .high-content {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            font-size: 14px;
+        }
+
+        .col {
+            display: flex;
+            text-align: center;
+            flex-direction: column;
+            row-gap: 25px;
+            padding: 40px;
+        }
+
+        .col-item:hover {
+
+            color: rgb(142, 142, 142);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="sec-3">
+
+        <div class="collections-s">
+            <span class="collections">COLLECTIONS</span>
+            <h2 style="font-size: xx-large;">New Arrivals</h2>
+            <div style="font-size: 23px;" class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <div class="museums-s">
+            <span class="museums">FERRARI MUSEUMS</span>
+            <h2 style="font-size: xx-large;">Greatest Hits</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <div class="ferrari-s">
+            <span class="ferrari">FERRARI APPROVED</span>
+            <h2 style="font-size: xx-large;">Pre-owned</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <div class="magazine-s">
+            <span class="magazine">MAGAZINE</span>
+            <h2 style="font-size: xx-large;">Restored, Just as Richie Raced It</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <div class="formula-s">
+            <span class="formula">SCUDERIA FERRARI</span>
+            <h2 style="font-size: xx-large;">Replica 2026</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <div class="sportscar-s">
+            <span class="sportscar">SPORTS CARS</span>
+            <h2 style="font-size: xx-large;">Past models</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+
+    </section>
+    <section class="sec-4">
+        <div class="center-content">
+            <h3 style="font-weight: 700;">Newsletter</h3>
+            <p>Stay up to date with the latest news from the world of Ferrari.</p>
+            <button>Subscribe</button>
+        </div>
+    </section>
+    <footer>
+        <div class="high-content">
+            <div class="racing col">
+                <h4>Racing</h4>
+                <span class="col-item">Scuderia Ferrari</span>
+                <span class="col-item">SF-26</span>
+                <span class="col-item">Charles Leclerc</span>
+                <span class="col-item">Lewis Hamilton</span>
+                <span class="col-item">Hypercars</span>
+                <span class="col-item">GT Series</span>
+                <span class="col-item">Hypersail</span>
+                <span class="col-item">Esports</span>
+                <span class="col-item">Scuderia Ferrari Driver Academy</span>
+                <span class="col-item">Scuderia Ferrari Club</span>
+            </div>
+            <div class="sports-cars col">
+                <h4>Sports Cars</h4>
+                <span class="col-item">Range</span>
+                <span class="col-item">Configure your Ferrari</span>
+                <span class="col-item">MyFerrari</span>
+                <span class="col-item">Pre-owned</span>
+                <span class="col-item">Dealers</span>
+                <span class="col-item">Recall information</span>
+                <span class="col-item">TechInfo</span>
+            </div>
+            <div class="collections-clothes col">
+                <h4>Collections</h4>
+                <span class="col-item">Men</span>
+                <span class="col-item">Women</span>
+                <span class="col-item">Kids</span>
+                <span class="col-item">Shoes</span>
+                <span class="col-item">Eyewear</span>
+                <span class="col-item">Collectibles</span>
+                <span class="col-item">Scuderia Ferrari Selection</span>
+            </div>
+            <div class="experience col">
+                <h4>Experiences</h4>
+                <span class="col-item">Corse Clienti</span>
+                <span class="col-item">Ferrari Esports Series</span>
+                <span class="col-item">Ristorante Cavallino</span>
+                <span class="col-item">Ferrari Museums</span>
+                <span class="col-item">Ferrari World Abu Dhabi</span>
+                <span class="col-item">Ferrari Land Barcelona</span>
+            </div>
+            <div class="about-us col">
+                <h4>About Us</h4>
+                <span class="col-item">Corporate</span>
+                <span class="col-item">Sustainability</span>
+                <span class="col-item">Media Centre</span>
+                <span class="col-item">News</span>
+                <span class="col-item">Magazine</span>
+                <span class="col-item">History</span>
+                <span class="col-item">Join us</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
