@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Official Website of Ferrari</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: rgb(255, 167, 167);
+            transition: 1s ease;
+        }
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .sec-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            row-gap: 40px;
+            background-color: #424242;
+        }
+
+        .collections-s,
+        .museums-s,
+        .ferrari-s,
+        .magazine-s,
+        .formula-s,
+        .sportscar-s {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 0 40px 40px;
+            text-align: center;
+            gap: 6px;
+            height: 400px;
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            overflow: hidden;
+            transition: background-size 3s ease;
+        }
+
+        .collections-s:hover,
+        .museums-s:hover,
+        .ferrari-s:hover,
+        .magazine-s:hover,
+        .formula-s:hover,
+        .sportscar-s:hover {
+            background-size: 120%;
+            cursor: ne-resize;
+        }
+
+        .collections-s>*,
+        .museums-s>*,
+        .ferrari-s>*,
+        .magazine-s>*,
+        .formula-s>*,
+        .sportscar-s>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .collections-s {
+            background-image: url("/img/collections-img.png");
+        }
+
+        .museums-s {
+            background-image: url("/img/museums-img.png");
+        }
+
+        .ferrari-s {
+            background-image: url("/img/ferrari-img.png");
+        }
+
+        .magazine-s {
+            background-image: url("/img/magazine-img.png");
+        }
+
+        .formula-s {
+            background-image: url("/img/scuderia-img.png");
+        }
+
+        .sportscar-s {
+            background-image: url("/img/sportscars-img.png");
+        }
+
+        .collections-s span,
+        .museums-s span,
+        .ferrari-s span,
+        .magazine-s span,
+        .formula-s span,
+        .sportscar-s span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .collections-s h2,
+        .museums-s h2,
+        .ferrari-s h2,
+        .magazine-s h2,
+        .formula-s h2,
+        .sportscar-s h2 {
+            color: #fff;
+            font-size: xx-large;
+            font-weight: 700;
+            text-transform: uppercase;
+            transform: scaleY(0.85);
+            transform-origin: bottom center;
+            line-height: 1;
+        }
+
+        .a-svg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .a-svg a {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .a-svg svg .st0 {
+            stroke: #ffffff;
+        }
+
+        .sec-4 {
+            background-color: #2e2e2e;
+        }
+
+        .center-content {
+            font-size: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(rgb(113, 0, 0), rgb(242, 88, 88));
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 200px;
+            height: 70px;
+        }
+
+        button:hover {
+            background: linear-gradient(rgb(242, 88, 88), rgb(113, 0, 0));
+        }
+
+        footer {
+            background-color: #1d1d1d;
+        }
+
+        .high-content {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            font-size: 11px;
+        }
+
+        h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .col {
+            display: flex;
+            text-align: center;
+            flex-direction: column;
+            row-gap: 25px;
+            padding: 40px;
+        }
+
+        .col-item:hover {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* ── OVERLAY ── */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ── DRAWER ── */
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -65%;
+            width: 65%;
+            height: 100%;
+            background: #fff;
+            color: #000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s ease;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 40px 40px 0;
+            flex-shrink: 0;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 40px 40px;
+        }
+
+        .drawer-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .drawer-body::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        .drawer-body::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 2px;
+        }
+
+        .close-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: 1px solid #000;
+            width: 40px;
+            height: 40px;
+            min-width: unset;
+            cursor: pointer;
+            font-size: 16px;
+            color: #000;
+            margin-bottom: 28px;
+        }
+
+        .close-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .drawer-title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 32px;
+            color: #000;
+        }
+
+        .drawer-section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .drawer-mandatory {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        .drawer-field {
+            margin-bottom: 32px;
+        }
+
+        .drawer-field label {
+            font-size: 11px;
+            color: #999;
+            display: block;
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .drawer-field input[type="email"] {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+            font-size: 15px;
+            outline: none;
+            color: #000;
+            transition: border-color 0.3s;
+        }
+
+        .drawer-field input[type="email"]:focus {
+            border-bottom-color: #000;
+        }
+
+        .drawer-divider {
+            border: none;
+            border-top: 1px solid #e8e8e8;
+            margin: 28px 0;
+        }
+
+        /* ── CHECKBOXES ── */
+        .newsletter-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 18px;
+        }
+
+        .newsletter-title span {
+            color: #c00;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkbox-box {
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .checkbox-box svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked+.checkbox-box {
+            border-color: #c00;
+            background: #c00;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked+.checkbox-box svg {
+            opacity: 1;
+        }
+
+        .checkbox-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        /* ── PRIVACY ── */
+        .privacy-block {
+            background: #f8f8f8;
+            padding: 20px;
+            margin-bottom: 8px;
+        }
+
+        .privacy-block h5 {
+            font-size: 12px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .privacy-block p {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .privacy-block a {
+            color: #000;
+            text-decoration: underline;
+            font-size: 11px;
+        }
+
+        .radio-row {
+            display: flex;
+            gap: 24px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .radio-circle {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color 0.2s;
+        }
+
+        .radio-circle::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #c00;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .radio-item input[type="radio"]:checked+.radio-circle {
+            border-color: #c00;
+        }
+
+        .radio-item input[type="radio"]:checked+.radio-circle::after {
+            opacity: 1;
+        }
+
+        .radio-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        /* ── CAPTCHA ── */
+        .captcha-block {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #ddd;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+        }
+
+        .captcha-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .captcha-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.2s;
+        }
+
+        .captcha-checkbox.checked {
+            border-color: #4caf50;
+        }
+
+        .captcha-checkmark {
+            display: none;
+            color: #4caf50;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .captcha-checkbox.checked .captcha-checkmark {
+            display: block;
+        }
+
+        .captcha-text {
+            font-size: 13px;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .captcha-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .captcha-logo {
+            font-size: 18px;
+            font-weight: 900;
+            color: #4285f4;
+            letter-spacing: -1px;
+        }
+
+        .captcha-sub {
+            font-size: 8px;
+            color: #999;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── SUBMIT ── */
+        .drawer-submit {
+            width: 100%;
+            height: 54px;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .drawer-submit:hover {
+            background: #c00;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="sec-3">
+        <div class="collections-s">
+            <span class="collections">COLLECTIONS</span>
+            <h2>New Arrivals</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+        <div class="museums-s">
+            <span class="museums">FERRARI MUSEUMS</span>
+            <h2>Greatest Hits</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+        <div class="ferrari-s">
+            <span class="ferrari">FERRARI APPROVED</span>
+            <h2>Pre-owned</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+        <div class="magazine-s">
+            <span class="magazine">MAGAZINE</span>
+            <h2>Restored, Just as Richie Raced It</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+        <div class="formula-s">
+            <span class="formula">SCUDERIA FERRARI</span>
+            <h2>Replica 2026</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+        <div class="sportscar-s">
+            <span class="sportscar">SPORTS CARS</span>
+            <h2>Past models</h2>
+            <div class="a-svg">
+                <a href="">Discover</a>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                    <circle class="st0" cx="16" cy="16" r="13"></circle>
+                    <polyline class="st0" points="14,11.8 18.2,16 14,20.2"></polyline>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec-4">
+        <div class="center-content">
+            <h3 style="font-weight: 700;">Newsletter</h3>
+            <p>Stay up to date with the latest news from the world of Ferrari.</p>
+            <button id="subscribeBtn">Subscribe</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="high-content">
+            <div class="racing col">
+                <h4>Racing</h4>
+                <span class="col-item">Scuderia Ferrari</span>
+                <span class="col-item">SF-26</span>
+                <span class="col-item">Charles Leclerc</span>
+                <span class="col-item">Lewis Hamilton</span>
+                <span class="col-item">Hypercars</span>
+                <span class="col-item">GT Series</span>
+                <span class="col-item">Hypersail</span>
+                <span class="col-item">Esports</span>
+                <span class="col-item">Scuderia Ferrari Driver Academy</span>
+                <span class="col-item">Scuderia Ferrari Club</span>
+            </div>
+            <div class="sports-cars col">
+                <h4>Sports Cars</h4>
+                <span class="col-item">Range</span>
+                <span class="col-item">Configure your Ferrari</span>
+                <span class="col-item">MyFerrari</span>
+                <span class="col-item">Pre-owned</span>
+                <span class="col-item">Dealers</span>
+                <span class="col-item">Recall information</span>
+                <span class="col-item">TechInfo</span>
+            </div>
+            <div class="collections-clothes col">
+                <h4>Collections</h4>
+                <span class="col-item">Men</span>
+                <span class="col-item">Women</span>
+                <span class="col-item">Kids</span>
+                <span class="col-item">Shoes</span>
+                <span class="col-item">Eyewear</span>
+                <span class="col-item">Collectibles</span>
+                <span class="col-item">Scuderia Ferrari Selection</span>
+            </div>
+            <div class="experience col">
+                <h4>Experiences</h4>
+                <span class="col-item">Corse Clienti</span>
+                <span class="col-item">Ferrari Esports Series</span>
+                <span class="col-item">Ristorante Cavallino</span>
+                <span class="col-item">Ferrari Museums</span>
+                <span class="col-item">Ferrari World Abu Dhabi</span>
+                <span class="col-item">Ferrari Land Barcelona</span>
+            </div>
+            <div class="about-us col">
+                <h4>About Us</h4>
+                <span class="col-item">Corporate</span>
+                <span class="col-item">Sustainability</span>
+                <span class="col-item">Media Centre</span>
+                <span class="col-item">News</span>
+                <span class="col-item">Magazine</span>
+                <span class="col-item">History</span>
+                <span class="col-item">Join us</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <button class="close-btn" id="closeBtn">✕</button>
+            <p class="drawer-title">Subscribe to all Ferrari newsletters</p>
+        </div>
+        <div class="drawer-body">
+            <p class="drawer-section-label">Your data</p>
+            <p class="drawer-mandatory">* Mandatory Fields</p>
+            <div class="drawer-field">
+                <label>EMAIL *</label>
+                <input type="email" placeholder="Insert your email">
+            </div>
+
+            <hr class="drawer-divider">
+
+            <p class="newsletter-title">Choose the newsletters you want to receive <span>*</span></p>
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">F1</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">GT</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">Esports</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">Races</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">Collections</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <div class="checkbox-box">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="1,6 4.5,9.5 11,2" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="checkbox-label">Cars</span>
+                </label>
+            </div>
+
+            <hr class="drawer-divider">
+
+            <div class="privacy-block">
+                <h5>PRIVACY AND MARKETING CONSENT *</h5>
+                <p>I have read the <a href="#">Privacy Policy</a> and confirm I want to receive marketing communications
+                    from Ferrari S.p.A. regarding the world of Ferrari, as described in the notice. If you select "I do
+                    not consent", you will no longer be kept up-to-date about our latest news, launches of new vehicle
+                    models and event invitations.</p>
+                <div class="radio-row">
+                    <label class="radio-item">
+                        <input type="radio" name="privacy" value="agree">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">I Agree</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="privacy" value="disagree">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">I Disagree</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="privacy-block" style="margin-top: 8px;">
+                <h5>MARKETING ACTIVITIES OF FERRARI S.P.A. *</h5>
+                <p>I consent to Ferrari S.p.A. processing my personal data for marketing activities including profiling
+                    to send me personalised communications about Ferrari products, services and events via email, post,
+                    telephone and other electronic means.</p>
+                <div class="radio-row">
+                    <label class="radio-item">
+                        <input type="radio" name="marketing" value="agree">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">I Agree</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="marketing" value="disagree">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">I Disagree</span>
+                    </label>
+                </div>
+            </div>
+
+            <hr class="drawer-divider">
+
+            <div class="captcha-block">
+                <div class="captcha-left">
+                    <div class="captcha-checkbox" id="captchaBox">
+                        <span class="captcha-checkmark">✓</span>
+                    </div>
+                    <span class="captcha-text">I'm not a robot</span>
+                </div>
+                <div class="captcha-right">
+                    <span class="captcha-logo">reCAPTCHA</span>
+                    <span class="captcha-sub">Privacy · Terms</span>
+                </div>
+            </div>
+
+            <hr class="drawer-divider">
+
+            <button class="drawer-submit">Subscribe Now</button>
+        </div>
+    </div>
+
+    <script>
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('overlay');
+
+        document.getElementById('subscribeBtn').addEventListener('click', () => {
+            drawer.classList.add('open');
+            overlay.classList.add('open');
+        });
+
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            drawer.classList.remove('open');
+            overlay.classList.remove('open');
+        });
+
+        overlay.addEventListener('click', () => {
+            drawer.classList.remove('open');
+            overlay.classList.remove('open');
+        });
+
+        document.getElementById('captchaBox').addEventListener('click', function () {
+            this.classList.toggle('checked');
+        });
+        let checked = false;
+        document.getElementById('captchaBox').addEventListener('click', function () {
+            if (checked) {
+                this.classList.toggle('checked');
+            }
+            else {
+                checked = true;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
